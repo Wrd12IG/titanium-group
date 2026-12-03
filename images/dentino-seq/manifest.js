@@ -1,0 +1,1 @@
+window.__dentinoSeq=window.__dentinoSeq||{};window.__dentinoSeq["images/dentino-seq"]={"frames": 55, "fps": 12.0, "src": [1920, 1080], "crop": [46, 164, 1636, 882], "w": 1400, "h": 632, "anchor": [864, 238, 1515, 866]};
