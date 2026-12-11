@@ -419,7 +419,29 @@
     update();
   });
 
-  // ---------- richiesta informazioni (nessun invio reale: da collegare al backend) ----------
+  // ---------- invio dei moduli: FormSubmit (formsubmit.co) inoltra le richieste via email a info@titaniumgroupsrl.com.
+  // Al primo invio FormSubmit manda a quell'indirizzo una mail di attivazione: finché non viene confermata, le richieste non arrivano.
+  var FORM_ENDPOINT = 'https://formsubmit.co/ajax/info@titaniumgroupsrl.com';
+  function sendForm(f, subject, errEl, done){
+    var btn = f.querySelector('[type=submit]'), label = btn.querySelector('span');
+    if (!errEl.dataset.msg) errEl.dataset.msg = errEl.textContent;
+    var data = new FormData(f);
+    if (data.get('_honey')) return;
+    data.append('_subject', subject);
+    data.append('_template', 'table');
+    data.append('_captcha', 'false');
+    btn.disabled = true; var old = label.textContent; label.textContent = 'Invio in corso…';
+    fetch(FORM_ENDPOINT, { method: 'POST', body: data, headers: { 'Accept': 'application/json' } })
+      .then(function(r){ return r.json().then(function(j){ if (!r.ok || String(j.success) === 'false') throw new Error(j.message || r.status); }); })
+      .then(done)
+      .catch(function(){
+        errEl.textContent = 'Non siamo riusciti a inviare la richiesta. Riprova tra poco oppure scrivici a info@titaniumgroupsrl.com.';
+        errEl.hidden = false;
+      })
+      .then(function(){ btn.disabled = false; label.textContent = old; });
+  }
+
+  // ---------- richiesta informazioni ----------
   var form = document.getElementById('lead-form');
   var success = document.getElementById('form-success');
   var errorBox = document.getElementById('form-error');
@@ -431,17 +453,19 @@
       f.setAttribute('aria-invalid', ok ? 'false' : 'true');
       if (!ok) invalid.push(f);
     });
-    if (invalid.length){ errorBox.hidden = false; invalid[0].focus(); return; }
+    if (invalid.length){ errorBox.textContent = errorBox.dataset.msg || errorBox.textContent; errorBox.hidden = false; invalid[0].focus(); return; }
     errorBox.hidden = true;
-    form.hidden = true;
-    success.hidden = false;
-    success.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'center' });
+    sendForm(form, 'Nuova richiesta informazioni dal sito Titanium Group', errorBox, function(){
+      form.hidden = true;
+      success.hidden = false;
+      success.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'center' });
+    });
   });
   form.addEventListener('input', function(e){
     if (e.target.getAttribute('aria-invalid') === 'true') e.target.setAttribute('aria-invalid', 'false');
   });
 
-  // ---------- lavora con noi (nessun invio reale: da collegare al backend, con allegato) ----------
+  // ---------- lavora con noi (con allegato) ----------
   var jform = document.getElementById('join-form');
   if (jform){
     var jsuccess = document.getElementById('join-success'), jerror = document.getElementById('join-error');
@@ -461,9 +485,12 @@
         f.setAttribute('aria-invalid', ok ? 'false' : 'true');
         if (!ok) invalid.push(f);
       });
-      if (invalid.length){ jerror.hidden = false; invalid[0].focus(); return; }
-      jerror.hidden = true; jform.hidden = true; jsuccess.hidden = false;
-      jsuccess.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'center' });
+      if (invalid.length){ jerror.textContent = jerror.dataset.msg || jerror.textContent; jerror.hidden = false; invalid[0].focus(); return; }
+      jerror.hidden = true;
+      sendForm(jform, 'Nuova candidatura dal sito Titanium Group', jerror, function(){
+        jform.hidden = true; jsuccess.hidden = false;
+        jsuccess.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'center' });
+      });
     });
     jform.addEventListener('input', function(e){
       if (e.target.getAttribute('aria-invalid') === 'true') e.target.setAttribute('aria-invalid', 'false');

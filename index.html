@@ -512,9 +512,10 @@
         <p class="contact-sub">Lasciaci i tuoi dati: uno specialista ti ricontatterà per preparare la visita sulle esigenze reali del tuo studio.</p>
       </div>
 
-      <!-- TODO: collegare il form a un backend o a un indirizzo email di destinazione (in questa versione non invia nulla) -->
+      <!-- il form invia a info@titaniumgroupsrl.com tramite FormSubmit (vedi js/main-core-05.js) -->
       <div class="form-shell reveal">
         <form class="lp-form" id="lead-form" novalidate>
+          <input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
           <h3 class="form-title">Compila il form per avere <b>maggiori informazioni</b></h3>
 
           <div class="form-grid">
@@ -579,7 +580,8 @@
       <div class="join-panel" id="join-panel">
         <div class="join-panel-in" inert>
       <div class="form-shell">
-        <form class="lp-form" id="join-form" novalidate>
+        <form class="lp-form" id="join-form" novalidate enctype="multipart/form-data">
+          <input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
           <h3 class="form-title">Presentati e <b>candidati</b></h3>
           <div class="form-grid">
             <div class="field"><label for="j-nome">Nome</label><input id="j-nome" name="nome" type="text" autocomplete="given-name" required placeholder="Nome"></div>
