@@ -287,7 +287,12 @@ footer h4{ font-size:.85rem; }
 .join-quote{ margin:36px auto 0; max-width:40rem; padding-top:22px; border-top:1px solid var(--line-strong); color:var(--ink-soft); font-size:1.02rem; line-height:1.65; }
 .join-quote::before{ content:'\201C'; } .join-quote::after{ content:'\201D'; }
 
-/* selettore lingua IT / EN */
-.tb-lang{ font-size:.78rem; font-weight:600; letter-spacing:.12em; color:var(--ice); padding:6px 10px; border:1px solid rgba(255,255,255,.28); border-radius:999px; line-height:1; transition:border-color 220ms ease, color 220ms ease, background 220ms ease; }
-@media (hover:hover) and (pointer:fine){ .tb-lang:hover{ color:#fff; border-color:var(--t-hot); background:rgba(255,92,72,.12); } }
+/* selettore lingua: bandierine in alto a destra nella banda nera */
+.brandbar{ position:relative; }
+.bb-lang{ position:absolute; right:16px; top:50%; transform:translateY(-50%); display:flex; align-items:center; gap:8px; }
+.brandbar a.bb-flag{ display:block; width:21px; height:14px; border-radius:2px; overflow:hidden; opacity:.45; outline:1px solid rgba(255,255,255,.25); outline-offset:1px; transition:opacity 200ms ease, outline-color 200ms ease; }
+.brandbar a.bb-flag svg{ display:block; width:100%; height:100%; }
+.brandbar a.bb-flag.is-current{ opacity:1; outline-color:rgba(255,255,255,.7); }
+@media (hover:hover) and (pointer:fine){ .brandbar a.bb-flag:hover{ opacity:1; } }
+@media (max-width:640px){ .brandbar{ justify-content:flex-start; padding-right:72px; } .bb-lang{ right:12px; gap:6px; } }
 .menu-overlay a.menu-lang{ font-size:1rem; letter-spacing:.14em; text-transform:uppercase; opacity:.75; margin-top:12px; }
