@@ -13,7 +13,7 @@
     menu.classList.toggle('is-open', open);
     menu.setAttribute('aria-hidden', open ? 'false' : 'true');
     burger.setAttribute('aria-expanded', open ? 'true' : 'false');
-    burger.setAttribute('aria-label', open ? 'Chiudi il menu' : 'Apri il menu');
+    burger.setAttribute('aria-label', open ? ((window.__i18n||{}).menuClose||'Chiudi il menu') : ((window.__i18n||{}).menuOpen||'Apri il menu'));
     root.classList.toggle('menu-open', open);
   }
   burger.addEventListener('click', function(){ setMenu(!menu.classList.contains('is-open')); });
@@ -166,7 +166,7 @@
       }
       if (seqCanvas){
         var mobileSeq = window.matchMedia('(max-width: 760px)').matches, dir = 'images/dentino-seq' + (mobileSeq ? '-m' : '');
-        ((window.__dentinoSeq && window.__dentinoSeq[dir]) ? Promise.resolve(window.__dentinoSeq[dir]) : fetch(dir + '/manifest.json').then(function(r){ return r.json(); })).then(function(m){
+        ((window.__dentinoSeq && window.__dentinoSeq[dir]) ? Promise.resolve(window.__dentinoSeq[dir]) : fetch((window.__base||'') + dir + '/manifest.json').then(function(r){ return r.json(); })).then(function(m){
           seqN = m.frames; seqCanvas.width = m.w; seqCanvas.height = m.h; seqCtx = seqCanvas.getContext('2d');
           // posizione: il rettangolo del dentino nel primo fotogramma coincide con il riquadro .mascot-fly
           var an = m.anchor, aw = an[2] - an[0], ah = an[3] - an[1], fly = document.querySelector('.mascot-fly');
@@ -181,7 +181,7 @@
           order.forEach(function(k){
             var im = new Image();
             im.onload = function(){ seqLoaded[k] = true; seqDraw(true); };
-            im.src = dir + '/f' + ('00' + k).slice(-3) + '.webp';
+            im.src = (window.__base||'') + dir + '/f' + ('00' + k).slice(-3) + '.webp';
             seqImgs[k] = im;
           });
         }).catch(function(){});
@@ -430,12 +430,12 @@
     data.append('_subject', subject);
     data.append('_template', 'table');
     data.append('_captcha', 'false');
-    btn.disabled = true; var old = label.textContent; label.textContent = 'Invio in corso…';
+    btn.disabled = true; var old = label.textContent; label.textContent = (window.__i18n||{}).sending||'Invio in corso…';
     fetch(FORM_ENDPOINT, { method: 'POST', body: data, headers: { 'Accept': 'application/json' } })
       .then(function(r){ return r.json().then(function(j){ if (!r.ok || String(j.success) === 'false') throw new Error(j.message || r.status); }); })
       .then(done)
       .catch(function(){
-        errEl.textContent = 'Non siamo riusciti a inviare la richiesta. Riprova tra poco oppure scrivici a info@titaniumgroupsrl.com.';
+        errEl.textContent = (window.__i18n||{}).sendError||'Non siamo riusciti a inviare la richiesta. Riprova tra poco oppure scrivici a info@titaniumgroupsrl.com.';
         errEl.hidden = false;
       })
       .then(function(){ btn.disabled = false; label.textContent = old; });
@@ -455,7 +455,7 @@
     });
     if (invalid.length){ errorBox.textContent = errorBox.dataset.msg || errorBox.textContent; errorBox.hidden = false; invalid[0].focus(); return; }
     errorBox.hidden = true;
-    sendForm(form, 'Nuova richiesta informazioni dal sito Titanium Group', errorBox, function(){
+    sendForm(form, (window.__i18n||{}).leadSubject||'Nuova richiesta informazioni dal sito Titanium Group', errorBox, function(){
       form.hidden = true;
       success.hidden = false;
       success.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'center' });
@@ -474,7 +474,7 @@
     jfile.addEventListener('change', function(){
       var f = jfile.files[0]; jdrop.classList.remove('bad', 'has-file');
       if (!f){ jname.textContent = jdefault; return; }
-      if (f.size > MAXMB * 1024 * 1024){ jfile.value = ''; jname.textContent = 'Il file supera i ' + MAXMB + ' MB: scegline uno più leggero'; jdrop.classList.add('bad'); return; }
+      if (f.size > MAXMB * 1024 * 1024){ jfile.value = ''; jname.textContent = (window.__i18n||{}).fileTooBig ? (window.__i18n||{}).fileTooBig.replace('%s', MAXMB) : 'Il file supera i ' + MAXMB + ' MB: scegline uno più leggero'; jdrop.classList.add('bad'); return; }
       jname.textContent = f.name; jdrop.classList.add('has-file');
     });
     jform.addEventListener('submit', function(e){
@@ -487,7 +487,7 @@
       });
       if (invalid.length){ jerror.textContent = jerror.dataset.msg || jerror.textContent; jerror.hidden = false; invalid[0].focus(); return; }
       jerror.hidden = true;
-      sendForm(jform, 'Nuova candidatura dal sito Titanium Group', jerror, function(){
+      sendForm(jform, (window.__i18n||{}).joinSubject||'Nuova candidatura dal sito Titanium Group', jerror, function(){
         jform.hidden = true; jsuccess.hidden = false;
         jsuccess.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'center' });
       });

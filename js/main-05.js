@@ -34,7 +34,7 @@
     panel.classList.toggle('is-open', open);
     btn.setAttribute('aria-expanded', open ? 'true' : 'false');
     if (open){ inner.removeAttribute('inert'); } else { inner.setAttribute('inert', ''); }
-    btn.querySelector('span').textContent = open ? 'Chiudi il modulo' : 'Candidati ora';
+    btn.querySelector('span').textContent = open ? ((window.__i18n||{}).joinClose||'Chiudi il modulo') : ((window.__i18n||{}).joinOpen||'Candidati ora');
   }
   btn.addEventListener('click', function(){
     var open = !panel.classList.contains('is-open');
@@ -67,7 +67,7 @@
   function play(){ if (live && started && N && !reduce && !raf){ last = 0; raf = requestAnimationFrame(tick); } }
   function start(){
     if (started) return; started = true;
-    ((window.__dentinoSeq && window.__dentinoSeq[dir]) ? Promise.resolve(window.__dentinoSeq[dir]) : fetch(dir + '/manifest.json').then(function(r){ return r.json(); })).then(function(man){
+    ((window.__dentinoSeq && window.__dentinoSeq[dir]) ? Promise.resolve(window.__dentinoSeq[dir]) : fetch((window.__base||'') + dir + '/manifest.json').then(function(r){ return r.json(); })).then(function(man){
       m = man; N = m.frames; cv.width = m.w; cv.height = m.h; ctx = cv.getContext('2d');
       var an = m.anchor, aw = an[2] - an[0], ah = an[3] - an[1];
       rig.style.setProperty('--ar', (aw / ah).toFixed(4));
@@ -79,7 +79,7 @@
         (function(k){
           var im = new Image();
           im.onload = function(){ ready[k] = true; if (k === 0) draw(0); };
-          im.src = dir + '/f' + ('00' + k).slice(-3) + '.webp';
+          im.src = (window.__base||'') + dir + '/f' + ('00' + k).slice(-3) + '.webp';
           imgs[k] = im;
         })(k);
       }

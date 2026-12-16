@@ -286,3 +286,8 @@ footer h4{ font-size:.85rem; }
 .join--compact .join-note{ margin-top:6px; font-size:1.12rem; color:var(--ice); }
 .join-quote{ margin:36px auto 0; max-width:40rem; padding-top:22px; border-top:1px solid var(--line-strong); color:var(--ink-soft); font-size:1.02rem; line-height:1.65; }
 .join-quote::before{ content:'\201C'; } .join-quote::after{ content:'\201D'; }
+
+/* selettore lingua IT / EN */
+.tb-lang{ font-size:.78rem; font-weight:600; letter-spacing:.12em; color:var(--ice); padding:6px 10px; border:1px solid rgba(255,255,255,.28); border-radius:999px; line-height:1; transition:border-color 220ms ease, color 220ms ease, background 220ms ease; }
+@media (hover:hover) and (pointer:fine){ .tb-lang:hover{ color:#fff; border-color:var(--t-hot); background:rgba(255,92,72,.12); } }
+.menu-overlay a.menu-lang{ font-size:1rem; letter-spacing:.14em; text-transform:uppercase; opacity:.75; margin-top:12px; }
