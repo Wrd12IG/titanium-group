@@ -295,4 +295,6 @@ footer h4{ font-size:.85rem; }
 .brandbar a.bb-flag.is-current{ opacity:1; outline-color:rgba(255,255,255,.7); }
 @media (hover:hover) and (pointer:fine){ .brandbar a.bb-flag:hover{ opacity:1; } }
 @media (max-width:640px){ .brandbar{ justify-content:flex-start; padding-right:72px; } .bb-lang{ right:12px; gap:6px; } }
+@media (max-width:480px){ .brandbar{ gap:10px; padding-left:10px; padding-right:64px; } .brandbar > a{ font-size:.6rem; letter-spacing:0; } .brandbar > a i{ display:none; } .bb-lang{ right:10px; gap:5px; } .brandbar a.bb-flag{ width:18px; height:12px; } }
 .menu-overlay a.menu-lang{ font-size:1rem; letter-spacing:.14em; text-transform:uppercase; opacity:.75; margin-top:12px; }
+@media (max-width:350px){ .brandbar{ gap:7px; padding-left:8px; padding-right:56px; } .brandbar > a{ font-size:.54rem; } }
